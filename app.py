@@ -295,11 +295,11 @@ def normalise(data, email_text, files):
 SAMPLES = {
     "— write your own —": "",
     "A. Multi-item RFQ with PWHT deviation": """From: Area Sales Engineer (North)
-Customer: Demo Boilers Pvt Ltd. Customer TDCs attached.
-1. FCAW wire E71T-1C, 1.2 mm, 2000 kg.
-2. GTAW wire ER80S-B2, 2.4 mm, 100 kg.
-3. GTAW wire ER70S-A1, 1.2 mm, 90 kg.
-Kindly suggest suitable products as per attached TDC.""",
+Customer: Demo Boilers Pvt Ltd. Customer TDC requirements below.
+1. FCAW wire E71T-1C, 1.2 mm, 2000 kg. As-welded and PWHT 635±10°C min 1 hr. Impact ≥27 J at -29°C. Mn max 1.60%. EN 10204 3.1 certificate.
+2. GTAW wire ER80S-B2, 2.4 mm, 100 kg. As-welded and PWHT 635±10°C min 1 hr. Impact ≥27 J at -29°C. X-factor <15. EN 10204 3.1 certificate.
+3. GTAW wire ER70S-A1, 1.2 mm, 90 kg. PWHT 650-705°C min 1 hr. Impact ≥27 J at -30°C. Mo min 0.5%. EN 10204 3.1 certificate.
+Kindly suggest suitable products.""",
     "B. Not in portfolio": """From: Senior Area Sales Engineer (South)
 Customer: Demo Engineering Works.
 1. SMAW electrode ENiCrMo-7, 3.15 mm - 30 kg
@@ -570,7 +570,16 @@ with st.sidebar:
                "Free-tier AI services may retain submitted data.")
 
 st.title("🔧 Enquiry Triage Copilot")
-st.caption("AI reads the enquiry + TDCs → rules decide the route → engineer signs off.")
+st.caption("AI reads the enquiry + TDCs → rules decide the route → engineer signs off.") 
+with st.expander("👋 First time here? Try it in 60 seconds", expanded=True):
+    st.markdown("""
+1. **Tab 1:** choose **Sample A** in *Load a sample enquiry* → click **Extract with AI**.
+2. **Tab 2:** set *In Ador range?* = **Yes** for each item, type any product name and a list price (e.g. 300 Rs/kg).
+3. Mark each requirement **Met**, **Near miss** (type e.g. "620°C 1 hr") or **No data** and watch the route change.
+4. **Tab 3:** ready-to-send emails → **Save** → see it in **Tab 4**.
+
+Also try **Sample B** (set *In Ador range?* = **No**) and **Sample D**. All samples are fictional.
+""")
 if ss.open_id:
     st.info(f"Editing saved enquiry {ss.open_id}. Click 'Save' in tab 3 to update it, or 'New enquiry' to start fresh.")
 
